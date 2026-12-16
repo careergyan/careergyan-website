@@ -920,14 +920,3 @@
 - Education Loan page: new sections: What is an education loan, key terms, types of loans, secured vs unsecured comparison, types of collateral, eligibility and documents, what to compare before accepting, and FAQs. Styles are at the end of `assets/css/style.css`.
 
 - Education Loan page: new eligibility calculator section (monthly income, loan requirement, existing loan + EMI; eligible = (monthly income - EMI) x 100) with a Name / Contact / Email / Country form. Result is shown beside the form and emailed with the details via Web3Forms (key set as `CG_LOAN_W3F_KEY` in `assets/js/main.js`). Styles at the end of `style.css`.
-
-## 15 Dec 2026 – Study in Europe Event page: visual redesign
-
-- `workshops/study-in-europe-event.html`: text sections replaced by an illustrated page. The registration form, reCAPTCHA, Razorpay/Supabase script, SEO tags, header and footer are unchanged.
-- New files, used only by this page: `assets/css/europe-event.css`, `assets/js/europe-event.js`.
-
-## 16 Dec 2026 – Event renamed, added to the home page popup
-
-- "Study in Europe Event" is now "Study in Europe Abroad Education Fair-2027" in `index.html`, `workshops.html`, `assets/js/main.js` and the event page (SEO tags, calendar links and Razorpay description included). The page address is unchanged.
-- `form_name` on the event page is still "Study in Europe Event" on purpose: it must match the row in Supabase `public.forms`.
-- Home page popup (`initEventPopup` in `main.js`, styles at the end of `style.css`) shows the next event and the fair together. The fair is set by `POPUP_ALSO` and drops out by itself after its date.
