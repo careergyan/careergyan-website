@@ -63,7 +63,7 @@ var EVENTS=[
   {t:'Study MBBS in Europe with Shiva Krishna',d:'Saturday, 09 January 2027',tm:'11 AM–1 PM + Q&A',l:'Career Gyan Jayanagar Office, 41, 7th B Main Rd, 4th Block, Jayanagar, Bengaluru',m:'https://maps.app.goo.gl/bxtjeFRmbXvaS5Aa8',img:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1400&q=85',u:'study-mbbs-abroad-workshop-2027-01-09',city:'Bangalore',kind:'Workshop',ds:'Upcoming workshop for students and parents exploring MBBS and Medicine in Europe: choose the right country, university and budget before you apply. Registration opening soon.',page:'workshop',href:'workshops/study-mbbs-abroad-workshop-2027-01-09.html',soon:1},
   {t:'Study in Europe with Shiva Krishna',d:'Saturday, 09 January 2027',tm:'11 AM–1 PM + Q&A',l:'Career Gyan Jayanagar Office, 41, 7th B Main Rd, 4th Block, Jayanagar, Bengaluru',m:'https://maps.app.goo.gl/bxtjeFRmbXvaS5Aa8',img:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1400&q=85',u:'study-abroad-workshop-2027-01-09',city:'Bangalore',kind:'Workshop',ds:'Upcoming workshop for students and parents exploring Bachelor’s, Master’s and Medicine in Europe: choose the right country, course and budget before you apply. Registration opening soon.',page:'workshop',href:'workshops/study-abroad-workshop-2027-01-09.html',soon:1},
   {t:'Study in Europe with Shiva Krishna',d:'Saturday, 13 February 2027',tm:'11 AM–1 PM + Q&A',l:'Career Gyan Jayanagar Office, 41, 7th B Main Rd, 4th Block, Jayanagar, Bengaluru',m:'https://maps.app.goo.gl/bxtjeFRmbXvaS5Aa8',img:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1400&q=85',u:'study-abroad-workshop-2027-02-13',city:'Bangalore',kind:'Workshop',ds:'Upcoming workshop for students and parents exploring Bachelor’s, Master’s and Medicine in Europe: choose the right country, course and budget before you apply. Registration opening soon.',page:'workshop',href:'workshops/study-abroad-workshop-2027-02-13.html',soon:1},
-  {t:'Study in Europe Event',d:'Saturday, 23 January 2027',tm:'10:00 AM – 5:00 PM',l:'Hyatt Centric, MG Road, Bangalore',m:'https://www.google.com/maps?q=Hyatt%20Centric%20MG%20Road%20Bangalore',img:'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1400&q=85',u:'study-in-europe-event-2027-01-23',city:'Bangalore',kind:'Education Fair',ds:'One day to explore study options in Germany, France, Italy, Spain and Eastern Europe for Bachelor’s, Master’s and PhD aspirants. Entry ₹100.',page:'event',href:'workshops/study-in-europe-event.html'},
+  {t:'Study in Europe Abroad Education Fair-2027',d:'Saturday, 23 January 2027',tm:'10:00 AM – 5:00 PM',l:'Hyatt Centric, MG Road, Bangalore',m:'https://www.google.com/maps?q=Hyatt%20Centric%20MG%20Road%20Bangalore',img:'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1400&q=85',u:'study-in-europe-event-2027-01-23',city:'Bangalore',kind:'Education Fair',ds:'One day to explore study options in Germany, France, Italy, Spain and Eastern Europe for Bachelor’s, Master’s and PhD aspirants. Entry ₹100.',page:'event',href:'workshops/study-in-europe-event.html'},
   {t:'Study in Europe with Shiva Krishna',d:'Saturday, 05 December 2026',tm:'11 AM–1 PM + Q&A · Only 20 seats',l:'Career Gyan Jayanagar Office, 41, 7th B Main Rd, 4th Block, Jayanagar, Bengaluru',m:'https://maps.app.goo.gl/bxtjeFRmbXvaS5Aa8',img:'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1400&q=85',u:'personality-workshop-2026-12-05',city:'Bangalore',kind:'Workshop',ds:'A practical workshop for students and parents exploring Bachelor’s, Master’s and Medicine in Europe: choose the right country, course and budget before you apply. Only 20 seats.',page:'workshop',href:'workshops/workshop-registration.html'},
   {t:'Career Gyan Abroad Education Fair – Intake 2026',d:'Sunday, 12 October 2025',tm:'12:00 AM',l:'The Park , MG Road , Bangalore',m:'https://maps.app.goo.gl/48nwYCnJNvaxDgnH7',img:'intake-2026.png',u:'career-gyan-abroad-education-fair',city:'Bangalore'},
   {t:'Germany’s Chancekarte Workshop - Bangalore',d:'Sunday, 12 October 2025',tm:'10:00 AM',l:'The Park Bangalore',m:'https://maps.app.goo.gl/48nwYCnJNvaxDgnH7',img:'germany-workshop.png',u:'abroad-education-fair-intake-2026',city:'Bangalore'},
@@ -1318,18 +1318,31 @@ function pickPopupEvent(){
   var latest=EVENTS.slice().sort(function(a,b){return evDate(b)-evDate(a)})[0];
   return {e:latest,upcoming:false};
 }
+/* (2026-12-16, requested) this event is shown in the same popup, next to the next workshop, until its date passes */
+var POPUP_ALSO='study-in-europe-event-2027-01-23';
+function evpopPanel(e,upcoming){
+  var src=eventImage(e);
+  return '<div class="evpop-img"><span class="bgblur" style="background-image:url(\''+src+'\')"></span><img decoding="async" src="'+src+'" alt="'+esc(e.t)+'"></div>'+
+    '<div class="evpop-b"><span class="evpop-tag">'+(upcoming?(e.soon?'Next event · Registration opening soon':'Next event · Register now'):'Our latest event')+'</span><h3>'+esc(e.t)+'</h3>'+
+    '<div class="evpop-meta"><span>'+icon('cal')+e.d+'</span><span>'+icon('clock')+e.tm+'</span><span>'+icon('pin')+esc(e.l)+'</span></div>'+
+    '<div class="evpop-act"><a class="btn btn-gold" href="'+eventLink(e)+'">'+(e.soon?'View details':(e.page?'Register now':(upcoming?'Register now':'Enquire about upcoming events')))+' '+icon('arrow')+'</a><a class="btn btn-ghost" href="workshops.html">All workshops</a></div></div>';
+}
+function evpopMini(e){
+  return '<article class="evpop-ev"><div class="evpop-ph"><img decoding="async" src="'+eventImage(e)+'" alt=""><span>'+esc(e.kind||'Event')+'</span></div><div class="evpop-evb"><h3>'+esc(e.t).replace(/\S+-\d{4}/,'<span class="nb">$&</span>')+'</h3>'+
+    '<div class="evpop-meta"><span>'+icon('cal')+e.d+'</span><span>'+icon('clock')+e.tm+'</span><span>'+icon('pin')+esc(e.l)+'</span></div>'+
+    '<a class="btn btn-gold" href="'+eventLink(e)+'" aria-label="'+(e.soon?'View details: ':'Register now: ')+esc(e.t)+'">'+(e.soon?'View details':'Register now')+' '+icon('arrow')+'</a></div></article>';
+}
 function initEventPopup(){
   var pick=pickPopupEvent();if(!pick)return;
-  var e=pick.e,src=eventImage(e),eventUrl=eventLink(e);
-  try{if(sessionStorage.getItem('cgEvPop:'+e.u)==='1')return}catch(x){}
-  var pop=document.createElement('div');pop.className='evpop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','Event registration');
+  var e=pick.e,today=new Date();today.setHours(0,0,0,0);
+  var also=EVENTS.filter(function(x){return x.u===POPUP_ALSO&&x!==e&&evDate(x)>=today})[0];
+  var popKey='cgEvPop:'+e.u+(also?'+'+also.u:'');
+  try{if(sessionStorage.getItem(popKey)==='1')return}catch(x){}
+  var pop=document.createElement('div');pop.className='evpop'+(also?' evpop-two':'');pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','Event registration');
   pop.innerHTML='<div class="evpop-card"><button class="evpop-x" type="button" aria-label="Close">'+icon('close')+'</button>'+
-    '<div class="evpop-img"><span class="bgblur" style="background-image:url(\''+src+'\')"></span><img decoding="async" src="'+src+'" alt="'+esc(e.t)+'"></div>'+
-    '<div class="evpop-b"><span class="evpop-tag">'+(pick.upcoming?(e.soon?'Next event · Registration opening soon':'Next event · Register now'):'Our latest event')+'</span><h3>'+esc(e.t)+'</h3>'+
-    '<div class="evpop-meta"><span>'+icon('cal')+e.d+'</span><span>'+icon('clock')+e.tm+'</span><span>'+icon('pin')+esc(e.l)+'</span></div>'+
-    '<div class="evpop-act"><a class="btn btn-gold" href="'+eventUrl+'">'+(e.soon?'View details':(e.page?'Register now':(pick.upcoming?'Register now':'Enquire about upcoming events')))+' '+icon('arrow')+'</a><a class="btn btn-ghost" href="workshops.html">All workshops</a></div></div></div>';
+    (also?'<h2 class="evpop-h">Upcoming events</h2><div class="evpop-evs">'+evpopMini(e)+evpopMini(also)+'</div>':evpopPanel(e,pick.upcoming))+'</div>';
   document.body.appendChild(pop);
-  function close(){pop.classList.remove('show');try{sessionStorage.setItem('cgEvPop:'+e.u,'1')}catch(x){}setTimeout(function(){pop.remove()},300);document.removeEventListener('keydown',key)}
+  function close(){pop.classList.remove('show');try{sessionStorage.setItem(popKey,'1')}catch(x){}setTimeout(function(){pop.remove()},300);document.removeEventListener('keydown',key)}
   function key(ev){if(ev.key==='Escape')close()}
   pop.addEventListener('click',function(ev){
     if(ev.target===pop||ev.target.closest('.evpop-x')){close();return}
