@@ -931,3 +931,8 @@
 - "Study in Europe Event" is now "Study in Europe Abroad Education Fair-2027" in `index.html`, `workshops.html`, `assets/js/main.js` and the event page (SEO tags, calendar links and Razorpay description included). The page address is unchanged.
 - `form_name` on the event page is still "Study in Europe Event" on purpose: it must match the row in Supabase `public.forms`.
 - Home page popup (`initEventPopup` in `main.js`, styles at the end of `style.css`) shows the next event and the fair together. The fair is set by `POPUP_ALSO` and drops out by itself after its date.
+
+## 21 Dec 2026 – New blog post
+
+- `blog-study-abroad-2027-beyond-borders.html`: "Study Abroad 2027: Beyond Borders, Towards Bigger Possibilities", Destinations, image `images/content/blog/study-abroad-2027-beyond-borders.jpg`.
+- Added to `blog.html` (featured and first in the list), the home page "Latest study abroad guides", the router in `main.js` and `sitemap.xml`.
